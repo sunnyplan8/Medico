@@ -26,7 +26,6 @@ h1, h2, h3, h4 { line-height: 1.3; color: #1a1a1a; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .85rem; color: var(--muted); }
 .logo-box { width: 76px; height: 76px; object-fit: contain; flex: none; }
 .head-ctas, .sticky-ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.badge { font-size: .68rem; text-align: center; border: 1px dashed #c8a415; color: #8a710b; border-radius: 6px; padding: 4px 8px; }
 .call-btn { font: inherit; font-weight: 700; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 9px 16px; cursor: pointer; color: var(--dark); }
 .call-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
@@ -234,3 +233,11 @@ aside small { color: var(--muted); }
   .banner, .feature, .videos, .split, .points, .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
+
+/* Photos */
+.card-img, .main-img, .thumb { background: #fff; }
+.cat img { object-fit: cover; }
+.promo img { object-fit: cover; }
+.scroll-x { overflow-x: auto; }
+.credits td { vertical-align: middle; word-break: break-word; }
+.credit-thumb { display: block; width: 70px; height: 55px; object-fit: contain; }

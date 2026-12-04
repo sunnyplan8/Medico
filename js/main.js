@@ -64,7 +64,7 @@ function renderLayout(page) {
       <strong>${COMPANY.name}</strong>
       <span class="meta"><span>📍 ${COMPANY.city}</span><span>✔ GST No. - <b>${COMPANY.gst}</b></span></span>
     </span></a>
-    <div class="head-ctas"><span class="badge">Demo<br>Company</span>${headerCtas()}</div>
+    <div class="head-ctas">${headerCtas()}</div>
   </div>`;
 
   $("#nav").innerHTML = `<div class="container nav-row">
@@ -105,7 +105,7 @@ function renderLayout(page) {
 
   const half = Math.ceil(CATALOG.length / 2);
   $("#footer").innerHTML = `<div class="container foot-grid">
-    <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="about.html#process">How We Work</a></li><li><a href="about.html#quality">Quality &amp; Compliance</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="about.html#process">How We Work</a></li><li><a href="about.html#quality">Quality &amp; Compliance</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="credits.html">Image Credits</a></li></ul></div>
     <div><h3><a href="products.html">Our Products</a></h3><div class="two">${links(CATALOG.slice(0, half))}${links(CATALOG.slice(half))}</div></div>
     <div><h3>Reach Us</h3><ul><li>${COMPANY.city}</li><li>${COMPANY.phone}</li><li>${COMPANY.email}</li></ul><h3 class="gap">Share Us:</h3><div class="share">${share}</div></div>
   </div>
@@ -217,7 +217,7 @@ function renderProduct() {
   setHeading(p.name, p.use, [`<a href="${catUrl(p.cat)}">${p.cat.name}</a>`, p.name]);
   $("#listing").innerHTML = `${sidebar(p.cat)}<div>
     <article class="detail">
-      <div class="detail-media"><div class="main-img">${pic(p)}</div>${quoteBtn(p.name, "Get Best Quote", "outline")}</div>
+      <div class="detail-media"><div class="main-img">${pic(p)}</div><small class="muted">Image for representation only</small>${quoteBtn(p.name, "Get Best Quote", "outline")}</div>
       <div class="detail-info">
         <div class="approx">Approx. Price: ${money(p)} ${quoteBtn(p.name, "Get Latest Price", "small outline")}</div>
         <h4>Product Details:</h4>${detailsTable(p)}
