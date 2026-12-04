@@ -279,5 +279,8 @@ if (page === "home") renderHome();
 if (page === "products") renderProducts();
 if (page === "product") renderProduct();
 setup();
+// On phones the category list is a sideways row, so bring the current category into view.
+const activeCat = $(".side aside a.active");
+if (activeCat) activeCat.parentElement.scrollLeft = activeCat.offsetLeft - activeCat.parentElement.offsetLeft - 12;
 // Sections are filled in after load, so jump to a linked #section ourselves.
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
