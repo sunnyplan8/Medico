@@ -1,0 +1,5 @@
+# No third-party packages are required.
+#
+# The website is plain HTML, CSS and JavaScript: open index.html in a browser.
+# The optional image generator (python tools/images.py) needs Python 3
+# and uses only the standard library.

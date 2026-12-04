@@ -1,0 +1,32 @@
+# OS files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Editor and tool settings
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+
+# Python cache (from tools/)
+__pycache__/
+*.pyc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies and build output, if added later
+node_modules/
+dist/
+build/
