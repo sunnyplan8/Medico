@@ -1,4 +1,4 @@
-"""Render one packaging image (SVG) per product, plus the AHX Pharma logo."""
+"""Render one packaging image (SVG) per product, plus the browser tab icon (assets/logo.svg)."""
 import colorsys, os, re, zlib
 from xml.sax.saxutils import escape
 
@@ -263,7 +263,7 @@ for p in products:
     open(f"assets/products/{slug(p['name'])}.svg", "w", encoding="utf-8", newline="\n").write(render(p))
 
 open("assets/logo.svg", "w", encoding="utf-8", newline="\n").write(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#c2450f"/>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#0e7c86"/>'
     '<path d="M52 18h16v14h14v16H68v14H52V48H38V32h14z" fill="#fff"/>'
     + text(60, 100, "AHX", 34, "#fff", 800, "middle", 'letter-spacing="2"') + "</svg>")
 

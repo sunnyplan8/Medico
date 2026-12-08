@@ -32,6 +32,7 @@ const grid = (list) => `<div class="grid">${list.map(card).join("")}</div>`;
 const logo = () => COMPANY.logo
   ? `<img class="logo-box" src="${COMPANY.logo}" alt="${COMPANY.name} logo">`
   : "";
+const waLink = () => `https://wa.me/${COMPANY.phone.replace(/[^0-9]/g, "")}`;
 const telLink = () => `tel:${COMPANY.phone.replace(/[^+0-9]/g, "")}`;
 const headerCtas = () => `${COMPANY.phone ? `<a class="call-btn" href="${telLink()}">📞 Call ${COMPANY.phone}</a>` : ""}
   <button type="button" class="btn" data-quote="">✉ Send Email</button>`;
@@ -39,9 +40,11 @@ const headerCtas = () => `${COMPANY.phone ? `<a class="call-btn" href="${telLink
 function enquiryForm(k) {
   return `<form class="enquiry">
     <label for="${k}-req">Describe Your Requirement</label>
-    <textarea id="${k}-req" name="requirement" rows="4" placeholder="I would like to..." required></textarea>
-    <label for="${k}-mob">Mobile Number</label>
-    <div class="phone"><span>+91</span><input id="${k}-mob" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="10 digit mobile number" placeholder="Enter your number" required></div>
+    <textarea id="${k}-req" name="requirement" rows="4" placeholder="Product, strength, quantity..." required></textarea>
+    <label for="${k}-country">Country</label>
+    <input id="${k}-country" name="country" autocomplete="country-name" placeholder="Destination country" required>
+    <label for="${k}-mob">Phone / WhatsApp</label>
+    <input id="${k}-mob" name="mobile" type="tel" autocomplete="tel" pattern="\\+?[0-9 \\-]{7,20}" title="Phone number with country code" placeholder="+ country code and number" required>
     <label for="${k}-email">Email</label>
     <input id="${k}-email" name="email" type="email" placeholder="Enter your email">
     <label for="${k}-name">Name</label>
@@ -58,11 +61,10 @@ function renderLayout(page) {
   const on = (p) => (p === page || (p === "products" && page === "product") ? "active" : "");
 
   $("#header").innerHTML = `
-  <div class="topbar"><div class="container"><span>Wholesale &amp; export enquiries welcome</span>
+  <div class="topbar"><div class="container"><span>Pharmaceutical sourcing &amp; export partner in India</span>
     <span><a href="mailto:${COMPANY.email}">✉ ${COMPANY.email}</a><a href="faq.html">Help &amp; FAQs</a></span></div></div>
   <div class="head-top container">
     <a class="brand" href="index.html">${logo()}<span>
-      <strong>${COMPANY.name}</strong>
       <span class="meta">${COMPANY.city ? `<span>📍 ${COMPANY.city}</span>` : ""}${COMPANY.gst ? `<span>✔ GST No. - <b>${COMPANY.gst}</b></span>` : ""}<span>🌐 ${COMPANY.website}</span></span>
     </span></a>
     <div class="head-ctas">${headerCtas()}</div>
@@ -76,7 +78,7 @@ function renderLayout(page) {
         <div class="mega"><div class="container"><div class="mega-grid">${mega}</div>
         <a class="btn block" href="products.html">View All Categories</a></div></div></li>
       <li class="has-drop rel"><a class="${on("about")}" href="about.html">About Us ▾</a>
-        <div class="drop"><a href="about.html">Company Profile</a><a href="about.html#process">How We Work</a><a href="about.html#quality">Quality &amp; Compliance</a></div></li>
+        <div class="drop"><a href="about.html">Company Profile</a><a href="about.html#process">How We Work</a><a href="about.html#quality">Why Work With Us</a></div></li>
       <li><a class="${on("faq")}" href="faq.html">FAQs</a></li>
       <li><a class="${on("contact")}" href="contact.html">Contact Us</a></li>
     </ul>
@@ -97,14 +99,14 @@ function renderLayout(page) {
       <div class="info"><i>🏢</i><p><strong>${COMPANY.name}</strong>${COMPANY.contactPerson ? `<br>${COMPANY.contactPerson}` : ""}${COMPANY.address ? `<br>${COMPANY.address}<br>
         <a href="https://maps.google.com/?q=${encodeURIComponent(COMPANY.address)}" target="_blank" rel="noopener">Get Directions →</a>` : ""}</p></div>
       <div class="info"><i>✉</i><p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></p></div>
-      ${COMPANY.phone ? `<div class="info"><i>📞</i><p><a href="${telLink()}">${COMPANY.phone}</a></p></div>` : ""}
+      ${COMPANY.phone ? `<div class="info"><i>📞</i><p><a href="${telLink()}">${COMPANY.phone}</a><br><a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp →</a></p></div>` : ""}
     </div>
     <div class="form-box">${enquiryForm("band")}</div>
   </div>`;
 
   const half = Math.ceil(CATALOG.length / 2);
   $("#footer").innerHTML = `<div class="container foot-grid">
-    <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="about.html#process">How We Work</a></li><li><a href="about.html#quality">Quality &amp; Compliance</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="credits.html">Image Credits</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="about.html#process">How We Work</a></li><li><a href="about.html#quality">Why Work With Us</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="credits.html">Image Credits</a></li></ul></div>
     <div><h3><a href="products.html">Our Products</a></h3><div class="two">${links(CATALOG.slice(0, half))}${links(CATALOG.slice(half))}</div></div>
     <div><h3>Reach Us</h3><ul>${[COMPANY.city, COMPANY.phone].filter(Boolean).map((v) => `<li>${v}</li>`).join("")}<li><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></li><li>${COMPANY.website}</li></ul></div>
   </div>
@@ -140,8 +142,8 @@ function renderHome() {
     "Telmisartan 40 mg Tablets", "Oral Rehydration Salts", "Vitamin D3 60000 IU Capsules", "Latanoprost Eye Drops", "Nitrile Examination Gloves"]
     .map((n) => card(find(n))).join("");
 
-  $("#stats").innerHTML = [[PRODUCTS.length, "Products"], [CATALOG.length, "Categories"],
-    [PRODUCTS.filter((p) => p.price <= 100).length, "Items at ₹100 or Less"], [FAQS.length, "Questions Answered"]]
+  $("#stats").innerHTML = [["No", "Minimum Order Quantity"], ["1 Day", "Quote Response"],
+    [CATALOG.length, "Product Categories"], ["1", "Point of Contact"]]
     .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
 
   // The profile panel appears once there are at least three real details to show.

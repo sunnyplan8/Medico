@@ -2,37 +2,35 @@
 // Leave a company field empty ("") to hide it everywhere. Fill it in once you have the real value.
 const COMPANY = {
   name: "AHX Pharma",
-  logo: "assets/logo.svg",
+  logo: "assets/logo.png",
   website: "ahxpharma.com",
-  email: "avi.a@ahxpharma.com",
+  email: "avi@ahxpharma.com",
   phone: "+91 77190 22382",
   contactPerson: "",
-  city: "",
-  address: "",
+  city: "Balaghat, Madhya Pradesh",
+  address: "Ramgali, Balaghat, MP 481001, India",
   gst: "",
 };
 
 // Rows with an empty value are not shown.
 const PROFILE = [
-  ["🤝", "Nature of Business", "Pharmaceutical Supplier"],
-  ["👥", "Total Employees", ""],
-  ["🏢", "Year Established", ""],
-  ["⚖️", "Legal Status of Firm", ""],
-  ["📈", "Annual Turnover", ""],
-  ["🎫", "Import Export Code", ""],
+  ["🤝", "Nature of Business", "Pharmaceutical Sourcing & Export"],
+  ["🌍", "Focus Markets", "Europe, North America and other regulated markets"],
+  ["📦", "Minimum Order", "No minimum order quantity"],
+  ["⏱️", "Response Time", "Within one business day"],
+  ["📍", "Office", COMPANY.city],
   ["🧾", "GST No.", COMPANY.gst],
-  ["📄", "Drug Licence No.", ""],
 ].filter(([, , value]) => value);
 
 const FAQS = [
-  ["How do I ask for a price?", "Press Get Quote on any product, or email us the product names and quantities. The listed prices are indicative only."],
-  ["Is there a minimum order quantity?", "It depends on the product. Please email us with the items you need."],
-  ["Do I need a prescription?", "Prescription medicines are supplied only against a valid prescription, or to buyers who hold the required drug licence."],
-  ["Which payment methods do you accept?", "Payment terms are confirmed with your quotation."],
-  ["How are products packed and shipped?", "Packing and shipping depend on each product's storage conditions and are confirmed with your order."],
-  ["Do you export outside India?", "Please email us with your destination country. Any export depends on that country's import rules and permits."],
-  ["Can I return a product?", "Please email us about damaged or wrongly supplied items, with photos and your invoice number."],
-  ["How long does delivery take?", "Delivery time depends on the product and destination, and is confirmed with your quotation."],
+  ["Do you manufacture the products?", "No. We find, verify and ship medicines from Indian manufacturers, and we are your single point of contact from the right supplier to your port."],
+  ["Is there a minimum order quantity?", "No. Order what you need, from a single carton to a full container."],
+  ["How do I ask for a price?", "Send us the product, strength, quantity and destination country. Listed prices are indicative only."],
+  ["How quickly will you reply?", "Quotes and answers within one business day."],
+  ["How do you check suppliers?", "We check licences, GMP and product documents, and share certificates with you upfront."],
+  ["Can I combine products from different manufacturers?", "Yes. We consolidate many products into one shipment."],
+  ["Which markets do you serve?", "Importers, distributors and healthcare buyers worldwide, with a focus on Europe, North America and other regulated markets. Supply depends on the destination country's import rules and permits."],
+  ["Do I need a licence or prescription?", "Prescription medicines are supplied only against a valid prescription, or to buyers who hold the required licence."],
 ];
 
 // Photo used for each product (credits in credits.html). A product without an entry shows assets/products/<id>.svg.
