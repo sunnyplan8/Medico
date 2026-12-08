@@ -5,7 +5,7 @@ const COMPANY = {
   logo: "assets/logo.svg",
   website: "ahxpharma.com",
   email: "avi.a@ahxpharma.com",
-  phone: "",
+  phone: "+91 77190 22382",
   contactPerson: "",
   city: "",
   address: "",

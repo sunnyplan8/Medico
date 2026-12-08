@@ -32,7 +32,8 @@ const grid = (list) => `<div class="grid">${list.map(card).join("")}</div>`;
 const logo = () => COMPANY.logo
   ? `<img class="logo-box" src="${COMPANY.logo}" alt="${COMPANY.name} logo">`
   : "";
-const headerCtas = () => `${COMPANY.phone ? `<button type="button" class="call-btn" data-quote="">📞 Call ${COMPANY.phone}</button>` : ""}
+const telLink = () => `tel:${COMPANY.phone.replace(/[^+0-9]/g, "")}`;
+const headerCtas = () => `${COMPANY.phone ? `<a class="call-btn" href="${telLink()}">📞 Call ${COMPANY.phone}</a>` : ""}
   <button type="button" class="btn" data-quote="">✉ Send Email</button>`;
 
 function enquiryForm(k) {
@@ -96,7 +97,7 @@ function renderLayout(page) {
       <div class="info"><i>🏢</i><p><strong>${COMPANY.name}</strong>${COMPANY.contactPerson ? `<br>${COMPANY.contactPerson}` : ""}${COMPANY.address ? `<br>${COMPANY.address}<br>
         <a href="https://maps.google.com/?q=${encodeURIComponent(COMPANY.address)}" target="_blank" rel="noopener">Get Directions →</a>` : ""}</p></div>
       <div class="info"><i>✉</i><p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></p></div>
-      ${COMPANY.phone ? `<div class="info"><i>📞</i><p>${COMPANY.phone}</p></div>` : ""}
+      ${COMPANY.phone ? `<div class="info"><i>📞</i><p><a href="${telLink()}">${COMPANY.phone}</a></p></div>` : ""}
     </div>
     <div class="form-box">${enquiryForm("band")}</div>
   </div>`;

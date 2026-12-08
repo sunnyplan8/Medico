@@ -26,7 +26,7 @@ h1, h2, h3, h4 { line-height: 1.3; color: #1a1a1a; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .85rem; color: var(--muted); }
 .logo-box { width: 76px; height: 76px; object-fit: contain; flex: none; }
 .head-ctas, .sticky-ctas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.call-btn { font: inherit; font-weight: 700; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 9px 16px; cursor: pointer; color: var(--dark); }
+.call-btn { display: inline-block; text-align: center; font: inherit; font-weight: 700; background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 9px 16px; cursor: pointer; color: var(--dark); }
 .call-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Navigation */
@@ -52,7 +52,7 @@ h1, h2, h3, h4 { line-height: 1.3; color: #1a1a1a; }
 @media (min-width: 1200px) {
   #nav.stuck .sticky-ctas { display: flex; }
   #nav.stuck .search { flex: 1 1 200px; }
-  .sticky-ctas button { padding: 7px 12px; font-size: .85rem; }
+  .sticky-ctas button, .sticky-ctas a { padding: 7px 12px; font-size: .85rem; }
 }
 .menu-btn { display: none; background: none; border: 1px solid #666; color: #fff; border-radius: 4px; font-size: 1.2rem; padding: 4px 12px; cursor: pointer; }
 
@@ -263,7 +263,7 @@ aside small { color: var(--muted); }
   .brand strong { font-size: 1.25rem; line-height: 1.2; }
   .meta { font-size: .72rem; gap: 0 10px; }
   .head-ctas { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
-  .head-ctas button { padding: 8px 6px; font-size: .8rem; }
+  .head-ctas button, .head-ctas a { padding: 8px 6px; font-size: .8rem; }
   .menu > li > a { padding: 12px 10px; border-top: 1px solid #454a52; }
   .menu { padding-bottom: 8px; }
   input, textarea { font-size: 16px !important; } /* stops phones zooming in on focus */
