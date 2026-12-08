@@ -1,35 +1,38 @@
-// All editable content lives here. "Medico" and every detail below are made up for a demo project.
+// All editable content lives here. Products and prices are samples; confirm them before relying on the site.
+// Leave a company field empty ("") to hide it everywhere. Fill it in once you have the real value.
 const COMPANY = {
-  name: "Medico",
+  name: "AHX Pharma",
   logo: "assets/logo.svg",
-  city: "Pune, Maharashtra",
-  address: "Unit 12, Greenfield Trade Park, Demo Road, Pune - 000000, Maharashtra, India",
-  contactPerson: "Mr. Arjun Mehta (Director)",
-  phone: "+91 00000 12345",
-  email: "sales@medico.example",
-  gst: "00ABCDE1234F1Z5",
+  website: "ahxpharma.com",
+  email: "avi.a@ahxpharma.com",
+  phone: "",
+  contactPerson: "",
+  city: "",
+  address: "",
+  gst: "",
 };
 
+// Rows with an empty value are not shown.
 const PROFILE = [
-  ["🤝", "Nature of Business", "Wholesaler / Exporter"],
-  ["👥", "Total Employees", "26 to 50 People"],
-  ["🏢", "Year Established", "2014"],
-  ["⚖️", "Legal Status of Firm", "Partnership Firm"],
-  ["📈", "Annual Turnover", "₹ 5 - 25 Crore"],
-  ["🎫", "Import Export Code", "DEMO000000"],
+  ["🤝", "Nature of Business", "Pharmaceutical Supplier"],
+  ["👥", "Total Employees", ""],
+  ["🏢", "Year Established", ""],
+  ["⚖️", "Legal Status of Firm", ""],
+  ["📈", "Annual Turnover", ""],
+  ["🎫", "Import Export Code", ""],
   ["🧾", "GST No.", COMPANY.gst],
-  ["📄", "Drug Licence No.", "DEMO-MH-20B-000000"],
-];
+  ["📄", "Drug Licence No.", ""],
+].filter(([, , value]) => value);
 
 const FAQS = [
-  ["How do I ask for a price?", "Press Get Quote on any product, describe the quantity you need and leave your mobile number. The listed prices are indicative only."],
-  ["Is there a minimum order quantity?", "Most products start at 50 packs. Devices and high value medicines can be ordered in smaller quantities."],
+  ["How do I ask for a price?", "Press Get Quote on any product, or email us the product names and quantities. The listed prices are indicative only."],
+  ["Is there a minimum order quantity?", "It depends on the product. Please email us with the items you need."],
   ["Do I need a prescription?", "Prescription medicines are supplied only against a valid prescription, or to buyers who hold the required drug licence."],
-  ["Which payment methods do you accept?", "We accept bank transfer and UPI for domestic orders, and wire transfer or letter of credit for export orders."],
-  ["How are products packed and shipped?", "Products are packed according to their storage conditions, and temperature sensitive items travel in a cold chain."],
-  ["Do you export outside India?", "Yes. Export orders are accepted subject to the import rules and permits of the destination country."],
-  ["Can I return a product?", "Report damaged or wrongly supplied items within 3 days of delivery, with photos and the invoice number."],
-  ["How long does delivery take?", "Domestic orders usually leave within 2 working days. Export orders usually leave within 7 working days."],
+  ["Which payment methods do you accept?", "Payment terms are confirmed with your quotation."],
+  ["How are products packed and shipped?", "Packing and shipping depend on each product's storage conditions and are confirmed with your order."],
+  ["Do you export outside India?", "Please email us with your destination country. Any export depends on that country's import rules and permits."],
+  ["Can I return a product?", "Please email us about damaged or wrongly supplied items, with photos and your invoice number."],
+  ["How long does delivery take?", "Delivery time depends on the product and destination, and is confirmed with your quotation."],
 ];
 
 // Photo used for each product (credits in credits.html). A product without an entry shows assets/products/<id>.svg.

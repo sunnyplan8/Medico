@@ -32,7 +32,7 @@ const grid = (list) => `<div class="grid">${list.map(card).join("")}</div>`;
 const logo = () => COMPANY.logo
   ? `<img class="logo-box" src="${COMPANY.logo}" alt="${COMPANY.name} logo">`
   : "";
-const headerCtas = () => `<button type="button" class="call-btn" data-quote="">📞 Call ${COMPANY.phone}</button>
+const headerCtas = () => `${COMPANY.phone ? `<button type="button" class="call-btn" data-quote="">📞 Call ${COMPANY.phone}</button>` : ""}
   <button type="button" class="btn" data-quote="">✉ Send Email</button>`;
 
 function enquiryForm(k) {
@@ -58,11 +58,11 @@ function renderLayout(page) {
 
   $("#header").innerHTML = `
   <div class="topbar"><div class="container"><span>Wholesale &amp; export enquiries welcome</span>
-    <span><span>✉ ${COMPANY.email}</span><a href="faq.html">Help &amp; FAQs</a></span></div></div>
+    <span><a href="mailto:${COMPANY.email}">✉ ${COMPANY.email}</a><a href="faq.html">Help &amp; FAQs</a></span></div></div>
   <div class="head-top container">
     <a class="brand" href="index.html">${logo()}<span>
       <strong>${COMPANY.name}</strong>
-      <span class="meta"><span>📍 ${COMPANY.city}</span><span>✔ GST No. - <b>${COMPANY.gst}</b></span></span>
+      <span class="meta">${COMPANY.city ? `<span>📍 ${COMPANY.city}</span>` : ""}${COMPANY.gst ? `<span>✔ GST No. - <b>${COMPANY.gst}</b></span>` : ""}<span>🌐 ${COMPANY.website}</span></span>
     </span></a>
     <div class="head-ctas">${headerCtas()}</div>
   </div>`;
@@ -87,18 +87,16 @@ function renderLayout(page) {
     <div class="sticky-ctas">${headerCtas()}</div>
   </div>`;
 
-  const share = ["f", "in", "X"].map((s) => `<span class="social" title="Demo social link">${s}</span>`).join("");
   const links = (list) => `<ul>${list.map((c) => `<li><a href="${catUrl(c)}">${c.name}</a></li>`).join("")}</ul>`;
 
   // The contact page has its own form, so it skips the contact band.
   if (page === "contact") $("#contact-band").remove();
   else $("#contact-band").innerHTML = `<div class="container contact-grid">
     <div><h2>Contact Us</h2>
-      <div class="info"><i>📍</i><p>${COMPANY.contactPerson}<br><strong>${COMPANY.name}</strong><br>${COMPANY.address}<br>
-        <a href="https://maps.google.com/?q=${encodeURIComponent(COMPANY.address)}" target="_blank" rel="noopener">Get Directions →</a></p></div>
-      <div class="info"><i>✉</i><p><button type="button" class="link" data-quote="">Send Email</button></p></div>
-      <div class="info"><i>📞</i><p>${COMPANY.phone}</p></div>
-      <div class="share">Share: ${share}</div>
+      <div class="info"><i>🏢</i><p><strong>${COMPANY.name}</strong>${COMPANY.contactPerson ? `<br>${COMPANY.contactPerson}` : ""}${COMPANY.address ? `<br>${COMPANY.address}<br>
+        <a href="https://maps.google.com/?q=${encodeURIComponent(COMPANY.address)}" target="_blank" rel="noopener">Get Directions →</a>` : ""}</p></div>
+      <div class="info"><i>✉</i><p><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></p></div>
+      ${COMPANY.phone ? `<div class="info"><i>📞</i><p>${COMPANY.phone}</p></div>` : ""}
     </div>
     <div class="form-box">${enquiryForm("band")}</div>
   </div>`;
@@ -107,10 +105,10 @@ function renderLayout(page) {
   $("#footer").innerHTML = `<div class="container foot-grid">
     <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="about.html#process">How We Work</a></li><li><a href="about.html#quality">Quality &amp; Compliance</a></li><li><a href="faq.html">FAQs</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="credits.html">Image Credits</a></li></ul></div>
     <div><h3><a href="products.html">Our Products</a></h3><div class="two">${links(CATALOG.slice(0, half))}${links(CATALOG.slice(half))}</div></div>
-    <div><h3>Reach Us</h3><ul><li>${COMPANY.city}</li><li>${COMPANY.phone}</li><li>${COMPANY.email}</li></ul><h3 class="gap">Share Us:</h3><div class="share">${share}</div></div>
+    <div><h3>Reach Us</h3><ul>${[COMPANY.city, COMPANY.phone].filter(Boolean).map((v) => `<li>${v}</li>`).join("")}<li><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></li><li>${COMPANY.website}</li></ul></div>
   </div>
   <div class="legal"><div class="container">© ${new Date().getFullYear()} <strong>${COMPANY.name}</strong>. All Rights Reserved.<br>
-    Demo project: the company, its details, products and prices are fictitious. Prescription medicines are supplied only against a valid prescription.</div></div>`;
+    Product listings, prices and images are samples for illustration. Prescription medicines are supplied only against a valid prescription.</div></div>`;
 
   document.body.insertAdjacentHTML("beforeend", `
     <dialog id="quote"><button type="button" class="close" aria-label="Close">×</button>
@@ -145,16 +143,14 @@ function renderHome() {
     [PRODUCTS.filter((p) => p.price <= 100).length, "Items at ₹100 or Less"], [FAQS.length, "Questions Answered"]]
     .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
 
-  $("#profile").innerHTML = profileBoxes();
+  // The profile panel appears once there are at least three real details to show.
+  if (PROFILE.length < 3) {
+    $("#profile").parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
+    $("#profile").remove();
+  } else $("#profile").innerHTML = profileBoxes();
   $("#sections").innerHTML = CATALOG.map((c) => `<div class="cat-block">
       <div class="sub-head"><h3><a href="${catUrl(c)}">${c.name}</a></h3><a href="${catUrl(c)}">View All ›</a></div>
       ${grid(byCat(c.id).slice(0, 5))}</div>`).join("");
-
-  $("#videos").innerHTML = ["Pazopanib 200 mg Tablets", "Insulin Glargine Prefilled Pen", "Budesonide + Formoterol Inhaler", "Digital Blood Pressure Monitor"].map((n) => {
-    const p = find(n);
-    return `<article class="card"><div class="thumb">${pic(p)}<span class="play">▶</span><small>Demo video</small></div>
-      <h4><a href="${prodUrl(p)}">${p.name}</a></h4>${quoteBtn(p.name)}</article>`;
-  }).join("");
 
   $("#home-faq").innerHTML = faqList(FAQS.slice(0, 4));
 }
@@ -227,7 +223,7 @@ function renderProduct() {
     <div class="box info-box">
       <h3>Description</h3><p>${p.name} (${p.strength}, pack size ${p.pack}). ${p.use}</p>
       <h3>Storage</h3><p>${p.cat.storage}</p>
-      <h3>Important</h3><p>This is general information for a demo site, not medical advice. Use medicines and devices only as directed by a doctor or the product label.</p>
+      <h3>Important</h3><p>This is general information, not medical advice. Use medicines and devices only as directed by a doctor or the product label.</p>
     </div>
     <div class="pager"><a href="${prodUrl(prev)}">‹ ${prev.name}</a><a href="${prodUrl(next)}">${next.name} ›</a></div>
     <h2 class="block-title">More in ${p.cat.name}</h2>${grid(list.filter((x) => x !== p).slice(0, 4))}
@@ -252,7 +248,7 @@ function setup() {
 
   $$("form.enquiry").forEach((f) => f.addEventListener("submit", (e) => {
     e.preventDefault(); // Frontend only: nothing is sent.
-    f.querySelector(".form-note").textContent = "Demo only: this form is not connected yet, so nothing was sent.";
+    f.querySelector(".form-note").textContent = `This form is not connected yet, so nothing was sent. Please email ${COMPANY.email}.`;
   }));
 
   $(".menu-btn").addEventListener("click", (e) => {
@@ -271,6 +267,8 @@ function setup() {
 const page = document.body.dataset.page;
 renderLayout(page);
 $$("[data-company]").forEach((el) => (el.textContent = COMPANY[el.dataset.company]));
+// Hide any paragraph whose company detail has not been filled in.
+$$("[data-company]").forEach((el) => { if (!el.textContent) el.closest("p").hidden = true; });
 if ($("#profile-table")) $("#profile-table").innerHTML = PROFILE.map(([, l, v]) => `<tr><th>${l}</th><td>${v}</td></tr>`).join("");
 if ($("#page-form")) $("#page-form").innerHTML = enquiryForm("page");
 if ($("#all-faq")) $("#all-faq").innerHTML = faqList(FAQS);

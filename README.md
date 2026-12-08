@@ -1,6 +1,6 @@
-# Medico (demo project)
+# AHX Pharma
 
-Static frontend for a fictitious pharmaceutical wholesaler. The company, its details, products and prices are made up, and the forms do not send anything.
+Static website for AHX Pharma (ahxpharma.com). Products, prices and images are samples, and the enquiry forms do not send anything yet.
 
 ## Run
 
@@ -8,5 +8,6 @@ Open `index.html` in a browser. There is no build step.
 
 ## Edit
 
-- Company details, FAQs and products: `js/data.js`
-- Product images: `assets/products/` (illustrated mockups). Run `python tools/images.py` to regenerate them after changing products.
+- Company details, FAQs and products: `js/data.js` (empty fields are hidden)
+- Product photos: `PHOTOS` in `js/data.js`, with credits in `credits.html`
+- Illustrated fallback images and logo: `python tools/images.py`

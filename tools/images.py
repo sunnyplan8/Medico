@@ -1,4 +1,4 @@
-"""Render one packaging image (SVG) per product, plus the Medico logo and a map graphic."""
+"""Render one packaging image (SVG) per product, plus the AHX Pharma logo."""
 import colorsys, os, re, zlib
 from xml.sax.saxutils import escape
 
@@ -82,7 +82,7 @@ def carton(p, c, x=34, y=52, w=232, h=250):
            f'<rect x="{x}" y="{y}" width="{w}" height="44" fill="{c["main"]}"/>',
            f'<rect x="{x+14}" y="{y+11}" width="22" height="22" rx="5" fill="#fff"/>',
            f'<path d="M{x+22} {y+14}h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="{c["main"]}"/>',
-           text(x + 44, y + 29, "MEDICO", 18, "#fff", 700, extra='letter-spacing="2"')]
+           text(x + 44, y + 29, "AHX PHARMA", 17, "#fff", 700, extra='letter-spacing="2"')]
     title = title_of(p)
     size, width = (23, 14) if len(wrap(title, 14)) <= 3 and max(map(len, title.split())) <= 14 else (17, 22)
     ty = y + 78
@@ -106,7 +106,7 @@ def shadow(cx, rx, y=348):
 def label(x, y, w, h, p, c, size=12):
     out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>',
            f'<rect x="{x}" y="{y}" width="{w}" height="18" fill="{c["main"]}"/>',
-           text(x + w / 2, y + 13, "MEDICO", 11, "#fff", 700, "middle", 'letter-spacing="1"')]
+           text(x + w / 2, y + 13, "AHX", 11, "#fff", 700, "middle", 'letter-spacing="1"')]
     ty = y + 33
     size = min(size, round((w - 8) / (max(map(len, title_of(p).split())) * 0.58), 1))
     for line in wrap(title_of(p), max(8, int(w / (size * 0.56))))[:3]:
@@ -190,7 +190,7 @@ def item(form, p, c):
     if form == "pen":
         return (shadow(296, 70) + f'<g transform="rotate(24 296 240)"><rect x="276" y="120" width="42" height="168" rx="12" fill="{m}"/>'
                 f'<rect x="276" y="120" width="42" height="40" rx="12" fill="{dk}"/><rect x="282" y="178" width="30" height="76" rx="4" fill="#fff"/>'
-                + text(297, 216, "MEDICO", 11, m, 700, "middle", 'transform="rotate(-90 297 216)"')
+                + text(297, 216, "AHX", 11, m, 700, "middle", 'transform="rotate(-90 297 216)"')
                 + '<rect x="284" y="288" width="26" height="34" rx="4" fill="url(#glass)" stroke="#9fb3c2"/><path d="M297 322v34" stroke="#7d8794" stroke-width="3"/></g>')
     if form == "inhaler":
         return (shadow(300, 70) + body(258, 112, 56, 96, "url(#foil)", 14)
@@ -233,7 +233,7 @@ def item(form, p, c):
                 + text(233, 270, "36.8°C", 17, "#14301e", 700, "middle") + f'<circle cx="300" cy="263" r="11" fill="{m}"/></g>')
     if form == "monitor":
         return (shadow(285, 100) + f'<path d="M232 300q-70 56-100-4" fill="none" stroke="#4b525c" stroke-width="7"/>'
-                f'<rect x="92" y="236" width="74" height="76" rx="16" fill="{dk}"/>' + text(129, 280, "MEDICO", 11, "#fff", 700, "middle")
+                f'<rect x="92" y="236" width="74" height="76" rx="16" fill="{dk}"/>' + text(129, 280, "AHX", 11, "#fff", 700, "middle")
                 + body(206, 190, 168, 156, "url(#white)", 22) + '<rect x="224" y="206" width="104" height="122" rx="8" fill="#c3dccb" stroke="#5f7d68"/>'
                 + text(318, 244, "120", 34, "#14301e", 700, "end") + text(318, 282, "80", 30, "#14301e", 700, "end") + text(318, 316, "72", 24, "#14301e", 700, "end")
                 + text(232, 224, "SYS", 10, "#14301e") + text(232, 264, "DIA", 10, "#14301e") + text(232, 300, "PUL", 10, "#14301e")
@@ -264,17 +264,8 @@ for p in products:
 
 open("assets/logo.svg", "w", encoding="utf-8", newline="\n").write(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#c2450f"/>'
-    '<path d="M46 20h28v26h26v28H74v26H46V74H20V46h26z" fill="#fff"/>'
-    + text(60, 74, "M", 38, "#c2450f", 800, "middle") + "</svg>")
-
-roads = "".join(f'<path d="M0 {y}L800 {y-40}" stroke="#fff" stroke-width="{w}"/>' for y, w in ((70, 8), (150, 16), (240, 6)))
-roads += "".join(f'<path d="M{x} 0L{x+70} 260" stroke="#fff" stroke-width="{w}"/>' for x, w in ((90, 7), (300, 14), (520, 6), (660, 10)))
-open("assets/map.svg", "w", encoding="utf-8", newline="\n").write(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260"><rect width="800" height="260" fill="#e6ebe4"/>'
-    '<path d="M560 0q-60 90 40 140t30 120h90q40-80-40-130T660 0z" fill="#bcd7ea"/><rect x="150" y="150" width="120" height="70" fill="#cfe3c4"/>'
-    + roads + '<path d="M400 62c-24 0-40 17-40 40 0 28 40 66 40 66s40-38 40-66c0-23-16-40-40-40z" fill="#c2450f"/><circle cx="400" cy="102" r="14" fill="#fff"/>'
-    '<rect x="312" y="180" width="176" height="34" rx="6" fill="#fff"/>' + text(400, 203, "Medico, Pune", 17, "#1f2430", 700, "middle")
-    + text(790, 250, "Illustrative map", 12, "#5c6370", 400, "end") + "</svg>")
+    '<path d="M52 18h16v14h14v16H68v14H52V48H38V32h14z" fill="#fff"/>'
+    + text(60, 100, "AHX", 34, "#fff", 800, "middle", 'letter-spacing="2"') + "</svg>")
 
 forms = {}
 for p in products:
